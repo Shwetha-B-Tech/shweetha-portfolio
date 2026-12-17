@@ -1,0 +1,118 @@
+@import url('https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap');
+
+:root {
+  font-family: 'DM Sans', 'Segoe UI', sans-serif;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  font-optical-sizing: auto;
+  font-weight: 400;
+  color: #e8edf5;
+  background: #101722;
+  font-size: 15px;
+  color-scheme: dark;
+
+  --page: #101722;
+  --page-soft: #131d2a;
+  --surface: #172231;
+  --surface-raised: #1b2838;
+  --surface-hover: #202f41;
+  --text: #e8edf5;
+  --text-soft: #a4b0bf;
+  --text-dim: #78889a;
+  --line: rgba(165, 185, 208, 0.13);
+  --line-strong: rgba(165, 185, 208, 0.24);
+  --accent: #73adff;
+  --accent-strong: #91c0ff;
+  --accent-muted: rgba(115, 173, 255, 0.12);
+  --green: #84d1ad;
+  --shadow: 0 24px 70px rgba(0, 0, 0, 0.22);
+  --container: 1160px;
+}
+
+:root[data-theme='light'] {
+  color: #192536;
+  background: #f7f9fc;
+  color-scheme: light;
+  --page: #f7f9fc;
+  --page-soft: #eef3f8;
+  --surface: #fff;
+  --surface-raised: #fff;
+  --surface-hover: #eff5fc;
+  --text: #192536;
+  --text-soft: #536274;
+  --text-dim: #718096;
+  --line: rgba(25, 45, 70, 0.1);
+  --line-strong: rgba(25, 45, 70, 0.18);
+  --accent: #286fc3;
+  --accent-strong: #205fa9;
+  --accent-muted: rgba(40, 111, 195, 0.09);
+  --green: #25865e;
+  --shadow: 0 24px 70px rgba(26, 43, 66, 0.1);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  min-width: 320px;
+  scroll-behavior: smooth;
+  scroll-padding-top: 88px;
+}
+
+body {
+  min-width: 320px;
+  margin: 0;
+  background: var(--page);
+  color: var(--text);
+  transition: background-color 220ms ease, color 220ms ease;
+}
+
+body,
+button,
+input,
+textarea {
+  font-family: 'DM Sans', 'Segoe UI', sans-serif;
+}
+
+button,
+input,
+textarea {
+  font-size: inherit;
+}
+
+button {
+  color: inherit;
+}
+
+a {
+  color: inherit;
+}
+
+img,
+svg {
+  display: block;
+}
+
+::selection {
+  color: #09111b;
+  background: var(--accent);
+}
+
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 4px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

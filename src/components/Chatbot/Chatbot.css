@@ -1,0 +1,455 @@
+.ask-shweetha-root {
+  --chat-surface: var(--surface, #172231);
+  --chat-page: var(--page, #101722);
+  --chat-raised: var(--surface-raised, #1b2838);
+  --chat-text: var(--text, #e8edf5);
+  --chat-muted: var(--text-soft, #a4b0bf);
+  --chat-dim: var(--text-dim, #78889a);
+  --chat-border: var(--line, rgba(165, 185, 208, 0.13));
+  --chat-border-strong: var(--line-strong, rgba(165, 185, 208, 0.24));
+  --chat-accent: var(--accent, #73adff);
+  --chat-accent-muted: var(--accent-muted, rgba(115, 173, 255, 0.12));
+  color: var(--chat-text);
+}
+
+.ask-shweetha-launcher {
+  position: fixed;
+  z-index: 60;
+  right: 25px;
+  bottom: 25px;
+  width: 58px;
+  height: 58px;
+  display: grid;
+  place-items: center;
+  border: 1px solid color-mix(in srgb, var(--chat-accent) 70%, transparent);
+  border-radius: 50%;
+  background: var(--chat-accent);
+  color: #0e1723;
+  cursor: pointer;
+  box-shadow: 0 8px 28px rgba(0, 0, 0, 0.3);
+  transition: transform 180ms ease, box-shadow 180ms ease, opacity 180ms ease;
+}
+
+.ask-shweetha-launcher:hover {
+  transform: translateY(-3px) scale(1.03);
+  box-shadow: 0 12px 34px rgba(0, 0, 0, 0.36);
+}
+
+.ask-shweetha-launcher.is-hidden {
+  visibility: hidden;
+  transform: scale(0.8);
+  opacity: 0;
+  pointer-events: none;
+}
+
+.app-shell:has(.scroll-top) .ask-shweetha-launcher {
+  bottom: 82px;
+}
+
+.ask-shweetha-launcher-sparkle {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+}
+
+.ask-shweetha-window {
+  position: fixed;
+  z-index: 61;
+  right: 25px;
+  bottom: 96px;
+  width: min(390px, calc(100vw - 32px));
+  height: min(610px, calc(100dvh - 125px));
+  min-height: 390px;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  transform: translateY(12px) scale(0.98);
+  transform-origin: bottom right;
+  border: 1px solid var(--chat-border-strong);
+  border-radius: 16px;
+  background: var(--chat-page);
+  box-shadow: 0 24px 80px rgba(0, 0, 0, 0.38);
+  opacity: 0;
+  transition: opacity 190ms ease, transform 190ms cubic-bezier(0.2, 0.75, 0.25, 1);
+}
+
+.ask-shweetha-window.is-open {
+  transform: translateY(0) scale(1);
+  opacity: 1;
+}
+
+.ask-shweetha-window.is-closing {
+  transform: translateY(12px) scale(0.98);
+  opacity: 0;
+  pointer-events: none;
+}
+
+.ask-shweetha-window.is-minimized {
+  height: auto;
+  min-height: 0;
+}
+
+.ask-shweetha-header {
+  min-height: 67px;
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  padding: 11px 13px;
+  border-bottom: 1px solid var(--chat-border);
+  background: var(--chat-surface);
+}
+
+.ask-shweetha-header-icon {
+  width: 36px;
+  height: 36px;
+  display: grid;
+  flex: 0 0 auto;
+  place-items: center;
+  border: 1px solid color-mix(in srgb, var(--chat-accent) 24%, transparent);
+  border-radius: 10px;
+  background: var(--chat-accent-muted);
+  color: var(--chat-accent);
+}
+
+.ask-shweetha-header-copy {
+  min-width: 0;
+  flex: 1;
+}
+
+.ask-shweetha-header-copy h2 {
+  overflow: hidden;
+  margin: 0 0 4px;
+  color: var(--chat-text);
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0;
+  line-height: 1.25;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.ask-shweetha-mode {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  overflow: hidden;
+  color: var(--chat-dim);
+  font-size: 9px;
+  line-height: 1.2;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.ask-shweetha-mode i {
+  width: 6px;
+  height: 6px;
+  flex: 0 0 6px;
+  border-radius: 50%;
+  background: #e8b56b;
+}
+
+.ask-shweetha-window[data-endpoint-configured='true'] .ask-shweetha-mode i {
+  background: var(--chat-accent);
+}
+
+.ask-shweetha-window-actions {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.ask-shweetha-window-actions button {
+  width: 31px;
+  height: 31px;
+  display: grid;
+  place-items: center;
+  padding: 0;
+  border: 1px solid transparent;
+  border-radius: 7px;
+  background: transparent;
+  color: var(--chat-muted);
+  cursor: pointer;
+  transition: color 140ms ease, background 140ms ease, border-color 140ms ease;
+}
+
+.ask-shweetha-window-actions button:hover {
+  border-color: var(--chat-border);
+  background: var(--chat-raised);
+  color: var(--chat-text);
+}
+
+.ask-shweetha-content {
+  min-height: 0;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+}
+
+.ask-shweetha-mode-note {
+  padding: 9px 13px;
+  border-bottom: 1px solid var(--chat-border);
+  background: color-mix(in srgb, var(--chat-accent-muted) 50%, var(--chat-page));
+  color: var(--chat-muted);
+  font-size: 9px;
+  line-height: 1.55;
+}
+
+.ask-shweetha-messages {
+  min-height: 0;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+  overflow-y: auto;
+  padding: 16px 13px;
+  overscroll-behavior: contain;
+  scrollbar-color: var(--chat-border-strong) transparent;
+  scrollbar-width: thin;
+}
+
+.ask-shweetha-message {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+}
+
+.ask-shweetha-message.is-user {
+  justify-content: flex-end;
+}
+
+.ask-shweetha-avatar {
+  width: 25px;
+  height: 25px;
+  display: grid;
+  flex: 0 0 25px;
+  place-items: center;
+  margin-top: 1px;
+  border: 1px solid color-mix(in srgb, var(--chat-accent) 24%, transparent);
+  border-radius: 8px;
+  background: var(--chat-accent-muted);
+  color: var(--chat-accent);
+}
+
+.ask-shweetha-message-content {
+  max-width: 88%;
+}
+
+.ask-shweetha-sender {
+  display: block;
+  margin: 0 0 5px 2px;
+  color: var(--chat-dim);
+  font-size: 9px;
+  font-weight: 600;
+}
+
+.ask-shweetha-message-content p {
+  margin: 0;
+  padding: 10px 12px;
+  border: 1px solid var(--chat-border);
+  border-radius: 3px 11px 11px;
+  background: var(--chat-surface);
+  color: var(--chat-text);
+  font-size: 11px;
+  line-height: 1.7;
+  overflow-wrap: anywhere;
+  white-space: pre-wrap;
+}
+
+.ask-shweetha-message.is-user .ask-shweetha-message-content p {
+  border-color: color-mix(in srgb, var(--chat-accent) 26%, transparent);
+  border-radius: 11px 3px 11px 11px;
+  background: var(--chat-accent-muted);
+}
+
+.ask-shweetha-message.has-error .ask-shweetha-message-content p {
+  border-color: rgba(235, 113, 113, 0.3);
+  background: rgba(235, 113, 113, 0.07);
+}
+
+.ask-shweetha-typing {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 12px;
+  border: 1px solid var(--chat-border);
+  border-radius: 3px 11px 11px;
+  background: var(--chat-surface);
+}
+
+.ask-shweetha-typing i {
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: var(--chat-dim);
+  animation: ask-shweetha-pulse 1.15s infinite ease-in-out;
+}
+
+.ask-shweetha-typing i:nth-child(2) {
+  animation-delay: 120ms;
+}
+
+.ask-shweetha-typing i:nth-child(3) {
+  animation-delay: 240ms;
+}
+
+@keyframes ask-shweetha-pulse {
+  0%, 60%, 100% { transform: translateY(0); opacity: 0.45; }
+  30% { transform: translateY(-3px); opacity: 1; }
+}
+
+.ask-shweetha-suggestions {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 6px;
+  padding: 0 13px 10px 46px;
+}
+
+.ask-shweetha-suggestions > span {
+  margin-bottom: 2px;
+  color: var(--chat-dim);
+  font-size: 9px;
+  font-weight: 600;
+}
+
+.ask-shweetha-suggestions button {
+  max-width: 100%;
+  padding: 7px 9px;
+  border: 1px solid var(--chat-border);
+  border-radius: 7px;
+  background: var(--chat-surface);
+  color: var(--chat-muted);
+  cursor: pointer;
+  font: inherit;
+  font-size: 9px;
+  line-height: 1.35;
+  text-align: left;
+  transition: border-color 150ms ease, color 150ms ease, background 150ms ease;
+}
+
+.ask-shweetha-suggestions button:hover:not(:disabled) {
+  border-color: color-mix(in srgb, var(--chat-accent) 50%, transparent);
+  background: var(--chat-accent-muted);
+  color: var(--chat-text);
+}
+
+.ask-shweetha-suggestions button:disabled {
+  cursor: wait;
+  opacity: 0.65;
+}
+
+.ask-shweetha-input-form {
+  display: flex;
+  align-items: flex-end;
+  gap: 8px;
+  margin: 0 12px;
+  padding: 7px 7px 7px 12px;
+  border: 1px solid var(--chat-border-strong);
+  border-radius: 10px;
+  background: var(--chat-surface);
+  transition: border-color 150ms ease, box-shadow 150ms ease;
+}
+
+.ask-shweetha-input-form:focus-within {
+  border-color: var(--chat-accent);
+  box-shadow: 0 0 0 3px var(--chat-accent-muted);
+}
+
+.ask-shweetha-input-form textarea {
+  min-width: 0;
+  min-height: 33px;
+  max-height: 95px;
+  flex: 1;
+  resize: none;
+  padding: 8px 0 5px;
+  border: 0;
+  outline: 0;
+  background: transparent;
+  color: var(--chat-text);
+  font-size: 11px;
+  line-height: 1.5;
+}
+
+.ask-shweetha-input-form textarea::placeholder {
+  color: var(--chat-dim);
+  opacity: 0.9;
+}
+
+.ask-shweetha-input-form textarea:focus-visible {
+  outline: 0;
+}
+
+.ask-shweetha-send {
+  width: 32px;
+  height: 32px;
+  display: grid;
+  flex: 0 0 32px;
+  place-items: center;
+  padding: 0;
+  border: 0;
+  border-radius: 7px;
+  background: var(--chat-accent);
+  color: #0e1723;
+  cursor: pointer;
+  transition: opacity 140ms ease, transform 140ms ease;
+}
+
+.ask-shweetha-send:not(:disabled):hover {
+  transform: translateY(-1px);
+}
+
+.ask-shweetha-send:disabled {
+  cursor: not-allowed;
+  opacity: 0.42;
+}
+
+.ask-shweetha-disclaimer {
+  margin: 7px 13px 10px;
+  color: var(--chat-dim);
+  font-size: 8px;
+  line-height: 1.45;
+  text-align: center;
+}
+
+.ask-shweetha-sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  clip-path: inset(50%);
+}
+
+@media (max-width: 600px) {
+  .ask-shweetha-launcher {
+    right: 16px;
+    bottom: 16px;
+    width: 54px;
+    height: 54px;
+  }
+
+  .ask-shweetha-window {
+    right: 12px;
+    bottom: 82px;
+    width: min(390px, calc(100vw - 40px));
+    height: min(660px, calc(100dvh - 98px));
+    min-height: 340px;
+    border-radius: 14px;
+    transform-origin: bottom right;
+  }
+
+  .app-shell:has(.scroll-top) .ask-shweetha-launcher {
+    bottom: 76px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ask-shweetha-window,
+  .ask-shweetha-launcher,
+  .ask-shweetha-typing i {
+    animation: none;
+    transition: none;
+  }
+}
